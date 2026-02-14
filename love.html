@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Valentine? 💕</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px);
+      padding: 60px 80px;
+      border-radius: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      max-width: 90%;
+      z-index: 10;
+    }
+
+    h1 { margin: 0 0 20px; font-size: 3.8rem; color: #ff1493; }
+    h2 { margin: 0 0 60px; font-size: 3rem; color: #c71585; }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 220px;
+      position: relative;
+      min-height: 140px;
+    }
+
+    button {
+      font-size: 2.4rem;
+      padding: 24px 90px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      transition: transform 0.18s ease;
+    }
+
+    #yes {
+      background: #ff69b4;
+      color: white;
+    }
+    #yes:hover { transform: scale(1.1); background: #ff1493; }
+
+    #no {
+      background: #777;
+      color: white;
+      position: relative;
+    }
+
+    #success {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,105,180,0.92);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(6px);
+      text-align: center;
+      z-index: 100;
+    }
+
+    #success video {
+      max-width: 90%;
+      max-height: 60vh;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      margin-bottom: 30px;
+    }
+
+    #success h2 {
+      font-size: 4rem;
+      margin: 0 20px;
+      text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 2.2rem;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-10vh) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Hey my hubby!❤️</h1>
+  <h2>Will you be my Valentine?</h2>
+
+  <div class="buttons">
+    <button id="yes">YES 💖</button>
+    <button id="no">NO 😒</button>
+  </div>
+</div>
+
+<div id="success">
+  <video autoplay loop muted playsinline>
+    <source src="lovly.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <h2>YAYYYYY!!! 🥰❤️<br>Best decision ever<br>I love you so much ♡</h2>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const success = document.getElementById("success");
+
+// Функция прыжка в случайное место
+function jumpAway() {
+  const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+  const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+
+  const newX = Math.random() * maxX;
+  const newY = Math.random() * maxY;
+
+  noBtn.style.position = "fixed";
+  noBtn.style.left = newX + "px";
+  noBtn.style.top  = newY + "px";
+  noBtn.style.transform = "none";
+}
+
+// Срабатывает при:
+noBtn.addEventListener("mouseenter", jumpAway);     // главное — наведение
+noBtn.addEventListener("mouseover", jumpAway);      // дополнительно
+noBtn.addEventListener("mousemove", jumpAway);      // если курсор внутри
+noBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  jumpAway();                                       // даже при клике убегает
+});
+
+// YES → успех
+yesBtn.addEventListener("click", () => {
+  document.querySelector(".container").style.display = "none";
+  success.style.display = "flex";
+});
+
+// Сердечки
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 4 + 5) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 600);
+</script>
+</body>
+</html>
